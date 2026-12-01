@@ -1,25 +1,35 @@
 [package]
-name = "teloxide-rocksdb"
+name = "teloxide-fork-rocksdb"
 version = "0.1.0"
 edition = "2021"
-description = "The RocksDB dialogue storage support for `teloxide`"
-repository = "https://github.com/teloxide/teloxide-rocksdb"
-documentation = "https://docs.rs/teloxide-rocksdb/"
+rust-version = "1.94"
+description = "RocksDB dialogue storage for `teloxide-fork`"
+repository = "https://github.com/teloxide-fork/teloxide-rocksdb"
+documentation = "https://docs.rs/teloxide-fork-rocksdb/"
 readme = "README.md"
 keywords = ["teloxide", "telegram", "telegram-bot", "telegram-bot-api"]
 categories = ["web-programming", "asynchronous"]
 license = "MIT"
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+[lib]
+name = "teloxide_rocksdb"
+
+[package.metadata.release]
+tag-name = "v{{version}}"
+pre-release-replacements = [
+    { file = "CHANGELOG.md", search = "^## Unreleased$", replace = "## Unreleased\n\n## {{version}} - {{date}}", exactly = 1 },
+    { file = "README.md", search = 'package = "teloxide-fork-rocksdb", version = "[^"]+"', replace = 'package = "teloxide-fork-rocksdb", version = "{{version}}"', exactly = 1 },
+]
 
 [dependencies]
-teloxide = { version = "0.12", default-features = false }
-teloxide-core = { version = "0.9", default-features = false }
+teloxide = { package = "teloxide-fork", version = "0.20", default-features = false }
 thiserror = "1.0"
 futures = "0.3"
 serde = { version = "1.0", features = [ "derive" ] }
-rocksdb = { version = "0.19", default-features = false, features = [ "lz4" ] }
+rocksdb = { version = "0.25", default-features = false, features = [ "bindgen-runtime", "lz4" ] }
+tokio = { version = "1", features = [ "rt" ] }
 
 [dev-dependencies]
-tokio = { version = "1.8", features = [ "fs", "rt-multi-thread", "macros" ] }
-teloxide = { version = "0.12", features = [ "cbor-serializer", "bincode-serializer" ] }
+tempfile = "3"
+tokio = { version = "1", features = [ "rt-multi-thread", "macros" ] }
+teloxide = { package = "teloxide-fork", version = "0.20", default-features = false, features = [ "cbor-serializer", "bincode-serializer" ] }
