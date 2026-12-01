@@ -276,9 +276,9 @@ dependencies = [
 
 [[package]]
 name = "dptree-fork"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ed862177358a9c22cada01972f7dde213158ce3aa64467f2ca597695891b19a6"
+checksum = "7b985249451b07cd489877aab58c73c950f2dffcd57952ceb6cff0163b435b23"
 dependencies = [
  "colored",
  "futures",
@@ -1403,9 +1403,9 @@ checksum = "20f34339676cdcab560c9a82300c4c2581f68b9369aedf0fae86f2ff9565ff3e"
 
 [[package]]
 name = "teloxide-fork"
-version = "0.19.1"
+version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d76ddf5d87d27aaed3ed8a6f7db4f3f2ba16ecc087e6ac79c6b7cd6129ffa6de"
+checksum = "d425e4ab8be01d9e51b4f6e0e52269725a3e19f34b5944d0ef65559729cdcb2c"
 dependencies = [
  "bincode",
  "bytes",
@@ -1429,9 +1429,9 @@ dependencies = [
 
 [[package]]
 name = "teloxide-fork-core"
-version = "0.15.0"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c81272ef386ca9efce28e15209a11ff68600aeeddff700ae571aee88c3442790"
+checksum = "3838bb0f54c97231e6e1ffe6dee0e84f799bda1bf8b275328cbd121aca23ccb5"
 dependencies = [
  "bitflags",
  "bytes",

@@ -1,7 +1,7 @@
 # `teloxide-fork-rocksdb`
 
-Persistent [RocksDB] dialogue storage for the upcoming [`teloxide-fork`] 0.20
-(unreleased). The Rust crate name is still `teloxide_rocksdb`.
+Persistent [RocksDB] dialogue storage for [`teloxide-fork`] 0.20. The Rust
+crate name is still `teloxide_rocksdb`.
 
 ```toml
 [dependencies]
@@ -24,10 +24,6 @@ Values remain the serializer's bytes. Reopen the database with the same
 serializer and compatible dialogue types. Back up the
 database before upgrading RocksDB; record compatibility does not guarantee
 that an older RocksDB build can reopen files written after upgrading.
-
-Until 0.20 is published, validating this branch requires a local Cargo patch to
-a `teloxide-fork` checkout declaring version 0.20.0. Regenerate `Cargo.lock`
-against crates.io after publication before running CI with `--locked`.
 
 Building requires Rust 1.94 or newer, a C++ toolchain, and libclang for bindgen
 (`build-essential` and `libclang-dev` on Ubuntu).

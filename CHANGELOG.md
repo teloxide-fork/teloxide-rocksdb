@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 
 ### Changed
-- Ported to the upcoming `teloxide-fork` 0.20 and renamed the package to `teloxide-fork-rocksdb`; the library name is still `teloxide_rocksdb`.
+- Ported to `teloxide-fork` 0.20 and renamed the package to `teloxide-fork-rocksdb`; the library name is still `teloxide_rocksdb`.
 - Updated to RocksDB 0.25 and Rust 1.94. Existing dialogue keys and values keep their original format.
 - Moved blocking RocksDB operations off Tokio worker threads and report task failures as storage errors.
 
